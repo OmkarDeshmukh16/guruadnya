@@ -1,12 +1,44 @@
 import React from 'react';
 
-export function ArchivalPlate({ plate = 'PLATE', caption, variant = 'standard' }) {
+export function ArchivalPlate({
+  plate = 'PLATE',
+  caption,
+  src,
+  alt,
+  variant = 'standard',
+  onOpen,
+}) {
   const innerClass =
     variant === 'square'
       ? 'archival-plate-inner square'
       : variant === 'wide'
         ? 'archival-plate-inner wide'
         : 'archival-plate-inner';
+
+  if (src) {
+    const Wrapper = onOpen ? 'button' : 'figure';
+    return (
+      <Wrapper
+        type={onOpen ? 'button' : undefined}
+        className={`archival-plate archival-photo-frame ${onOpen ? 'is-interactive' : ''}`}
+        onClick={onOpen ? () => onOpen({ src, plate, caption }) : undefined}
+        aria-label={onOpen ? `Enlarge ${caption}` : undefined}
+      >
+        <div className="archival-photo-window">
+          <img
+            src={src}
+            alt={alt || caption}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption className="archival-photo-meta">
+          <span className="plate-code">{plate}</span>
+          <span className="plate-caption">{caption}</span>
+        </figcaption>
+      </Wrapper>
+    );
+  }
 
   return (
     <div className="archival-plate" role="img" aria-label={caption}>

@@ -717,6 +717,203 @@ p {
   color: var(--muted);
 }
 
+.archival-photo-frame {
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: default;
+}
+
+.archival-photo-frame.is-interactive {
+  cursor: zoom-in;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.archival-photo-frame.is-interactive:hover {
+  border-color: var(--brass);
+  box-shadow: 0 10px 24px rgba(13, 28, 23, 0.12);
+  transform: translateY(-2px);
+}
+
+.archival-photo-window {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--forest-deep);
+  border: 1px solid var(--rule);
+}
+
+.archival-photo-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 360ms ease;
+}
+
+.archival-photo-frame.is-interactive:hover .archival-photo-window img {
+  transform: scale(1.03);
+}
+
+.archival-photo-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 4px 2px;
+}
+
+/* ---------- Hero Featured Photo Frame ---------- */
+.hero-photo-card {
+  border: 1px solid rgba(200, 169, 103, 0.42);
+  background: rgba(13, 28, 23, 0.72);
+  padding: 12px;
+}
+
+.hero-photo-frame {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(200, 169, 103, 0.25);
+  background: #09130f;
+}
+
+.hero-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-photo-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px 4px;
+  font-size: 0.82rem;
+  color: var(--on-dark-muted);
+}
+
+.hero-photo-caption strong {
+  color: var(--brass-light);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Video Plates ---------- */
+.video-card {
+  padding: 14px;
+}
+
+.video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #0b1411;
+  border: 1px solid var(--rule-strong);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #0b1411;
+}
+
+.video-card-body h3 {
+  font-size: 1.24rem;
+  margin-bottom: 6px;
+}
+
+/* ---------- Lightbox Modal ---------- */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(9, 19, 15, 0.92);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-dialog {
+  width: 100%;
+  max-width: 940px;
+  background: var(--forest-deep);
+  border: 1px solid var(--brass);
+  padding: 20px;
+  color: var(--on-dark);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(200, 169, 103, 0.25);
+  margin-bottom: 14px;
+}
+
+.lightbox-close {
+  background: transparent;
+  border: 1px solid rgba(200, 169, 103, 0.45);
+  color: var(--on-dark);
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  border-color: var(--brass-light);
+  color: var(--brass-light);
+}
+
+.lightbox-stage {
+  background: #070f0c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 68vh;
+  overflow: hidden;
+  border: 1px solid rgba(200, 169, 103, 0.2);
+}
+
+.lightbox-stage img {
+  max-width: 100%;
+  max-height: 68vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox-footer {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.lightbox-caption {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--on-dark);
+}
+
 /* ---------- Sponsorship & Price ---------- */
 .tier-amount {
   font-family: var(--font-display);

@@ -1,37 +1,45 @@
+import { CURATED_PHOTOS } from './mediaAssets.js';
+
 export const CORE_PILLARS = [
   {
     plate: 'DIVISION I',
     title: 'Rescue Operations',
+    image: CURATED_PHOTOS.rescueOps.src,
     summary:
       'Coordinated field dispatch responding to injured, ill, trapped, and distressed street animals.',
   },
   {
     plate: 'DIVISION II',
     title: 'Surgery & Medical Care',
+    image: CURATED_PHOTOS.surgeryCare.src,
     summary:
       'Veterinary surgery, wound management, deworming protocols, and structured post-operative convalescence.',
   },
   {
     plate: 'DIVISION III',
-    title: 'Vaccination Drives',
+    title: 'Diagnostics & Immunisation',
+    image: CURATED_PHOTOS.diagnosticsCare.src,
     summary:
-      'Preventive community immunisation programmes against rabies, canine distemper, and parvovirus.',
+      'Clinical diagnostics, X-ray screening, and preventive community drives against rabies, distemper, and parvovirus.',
   },
   {
     plate: 'DIVISION IV',
     title: 'Feeding Drives',
+    image: CURATED_PHOTOS.feedingDrives.src,
     summary:
-      'Scheduled daily nourishment rounds sustaining street-dwelling animals across local neighbourhoods.',
+      'Scheduled daily nourishment rounds sustaining street-dwelling and recovering animals across neighbourhoods.',
   },
   {
     plate: 'DIVISION V',
     title: 'Adoption Drives',
+    image: CURATED_PHOTOS.adoptionDrives.src,
     summary:
       'Thoroughly vetted placement matching recovered animals with prepared, compassionate households.',
   },
   {
     plate: 'DIVISION VI',
-    title: 'Community & Outreach',
+    title: 'Community & Coexistence',
+    image: CURATED_PHOTOS.communityOutreach.src,
     summary:
       'School seminars, civic workshops, and neighbourhood stewardship led through HumBha.',
   },
@@ -41,38 +49,44 @@ export const TREATMENT_UNITS = [
   {
     plate: 'WARD A',
     title: 'Trauma & Rehabilitation',
+    image: CURATED_PHOTOS.traumaWard.src,
     summary:
       'Intensive convalescence for accident victims, orthopaedic fractures, and spinal injuries until mobility and appetite return.',
   },
   {
     plate: 'WARD B',
     title: 'Wound Treatment Unit',
+    image: CURATED_PHOTOS.woundUnit.src,
     summary:
       'Clinical debridement and care for deep and maggot-infested wounds, where prompt intervention decisively improves survival.',
   },
   {
     plate: 'WARD C',
     title: 'Dermatology & Skin Unit',
+    image: CURATED_PHOTOS.skinUnit.src,
     summary:
       'Housed in an isolated ward with medicated baths, prescription regimens, and high-protein recovery diets.',
   },
   {
     plate: 'WARD D',
     title: 'Oncology & TVT Unit',
+    image: CURATED_PHOTOS.tvtUnit.src,
     summary:
       'Structured chemotherapy protocols for transmissible venereal tumours with dedicated segregated housing.',
   },
   {
     plate: 'WARD E',
     title: 'Animal Birth Control',
+    image: CURATED_PHOTOS.abcUnit.src,
     summary:
       'Humane sterilisation and anti-rabies immunisation accompanied by supervised post-operative recovery prior to release.',
   },
   {
     plate: 'WARD F',
-    title: 'Surgical Theatre',
+    title: 'Surgical & Diagnostic Referral',
+    image: CURATED_PHOTOS.surgicalUnit.src,
     summary:
-      'Soft-tissue procedures, tumour excisions, amputations, and elective sterilisation conducted under sterile standards.',
+      'Diagnostic radiography, soft-tissue procedures, tumour excisions, and elective sterilisation under sterile standards.',
   },
 ];
 
@@ -92,15 +106,4 @@ export const VALUES_CHARTER = [
     title: 'Our Ethos',
     text: 'Every life carries equal claim to dignity. We extend identical care to a street dog, an abandoned companion, or a stranded cow.',
   },
-];
-
-export const FIELD_ARCHIVE_PLATES = [
-  { plate: 'PLATE I', caption: 'Field Rescue & Dispatch' },
-  { plate: 'PLATE II', caption: 'Veterinary Examination' },
-  { plate: 'PLATE III', caption: 'Post-Operative Care' },
-  { plate: 'PLATE IV', caption: 'Sterilisation Programme' },
-  { plate: 'PLATE V', caption: 'Vetted Family Placement' },
-  { plate: 'PLATE VI', caption: 'Community Immunisation' },
-  { plate: 'PLATE VII', caption: 'Evening Feeding Rounds' },
-  { plate: 'PLATE VIII', caption: 'Sanctuary Courtyard' },
 ];

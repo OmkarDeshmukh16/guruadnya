@@ -1,18 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTrust } from '../context/TrustContext.jsx';
-import { CrestMark } from '../components/CrestMark.jsx';
 import { SectionHeader } from '../components/SectionHeader.jsx';
 import { ArchivalPlate } from '../components/ArchivalPlate.jsx';
 import { MealSponsorshipGrid } from '../components/MealSponsorshipGrid.jsx';
-import {
-  CORE_PILLARS,
-  FIELD_ARCHIVE_PLATES,
-  VALUES_CHARTER,
-} from '../data/programContent.js';
+import { MediaLightbox, VideoPlate } from '../components/MediaViewer.jsx';
+import { CORE_PILLARS, VALUES_CHARTER } from '../data/programContent.js';
+import { CURATED_PHOTOS, FIELD_GALLERY, FIELD_VIDEOS } from '../data/mediaAssets.js';
 
 export function HomePage() {
   const { trust } = useTrust();
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
   const stats = trust?.stats || [
     { key: 'operated', label: 'Animals Operated', value: '—' },
     { key: 'treated', label: 'Animals Treated', value: '—' },
@@ -20,10 +19,12 @@ export function HomePage() {
     { key: 'founded', label: 'Year Established', value: '—' },
   ];
   const initiatives = trust?.initiatives || [];
+  const featuredGallery = FIELD_GALLERY.slice(0, 8);
+  const featuredVideos = FIELD_VIDEOS.slice(0, 3);
 
   return (
     <div>
-      {/* Heritage Architectural Hero */}
+      {/* Heritage Architectural Hero with Framed Sanctuary Photograph */}
       <section className="hero-heritage">
         <div className="wrap">
           <div className="hero-frame">
@@ -47,26 +48,17 @@ export function HomePage() {
                 </div>
               </div>
 
-              <aside className="hero-seal-card" aria-label="Institutional Charter Summary">
-                <div style={{ display: 'flex', justifyContent: 'center' }}>
-                  <CrestMark size={64} tone="light" />
+              <aside className="hero-photo-card" aria-label="Sanctuary Photograph">
+                <div className="hero-photo-frame">
+                  <img
+                    src={CURATED_PHOTOS.heroFeature.src}
+                    alt={CURATED_PHOTOS.heroFeature.caption}
+                  />
                 </div>
-                <h3>Guru Aadnya</h3>
-                <p>Charitable Trust · Mother Foundation</p>
-                <ul className="hero-pillars">
-                  <li>
-                    <span>DOG&apos;G</span>
-                    Door Open for Goodwork
-                  </li>
-                  <li>
-                    <span>HumBha</span>
-                    Hum Bhartiya Civic Arm
-                  </li>
-                  <li>
-                    <span>Sanctuary</span>
-                    Special-Needs &amp; Gaushala
-                  </li>
-                </ul>
+                <div className="hero-photo-caption">
+                  <span>{CURATED_PHOTOS.heroFeature.caption}</span>
+                  <strong>Guru Aadnya Sanctuary</strong>
+                </div>
               </aside>
             </div>
           </div>
@@ -177,7 +169,11 @@ export function HomePage() {
           <div className="grid-3">
             {CORE_PILLARS.map((pillar) => (
               <article className="card" key={pillar.title}>
-                <ArchivalPlate plate={pillar.plate} caption={pillar.title} />
+                <ArchivalPlate
+                  src={pillar.image}
+                  plate={pillar.plate}
+                  caption={pillar.title}
+                />
                 <h3>{pillar.title}</h3>
                 <p className="muted" style={{ marginBottom: 0 }}>
                   {pillar.summary}
@@ -200,33 +196,56 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Field Archive */}
+      {/* Field Archive Photographs */}
       <section className="band">
         <div className="wrap">
           <SectionHeader
             eyebrow="Photographic Ledger"
             title="Moments from the Field"
-            lead="Archival documentation from rescue dispatches, immunisation drives, and sanctuary wards."
+            lead="Selected dispatches from rescue intake, clinical treatment, and indoor sanctuary quarters. Select any plate to inspect."
             action={
               <Link className="btn btn-outline" to="/stories">
-                Read Case Stories
+                View Full Photo &amp; Video Archive
               </Link>
             }
           />
           <div className="grid-4">
-            {FIELD_ARCHIVE_PLATES.map((item) => (
+            {featuredGallery.map((item, idx) => (
               <ArchivalPlate
                 key={item.plate}
+                src={item.src}
                 plate={item.plate}
                 caption={item.caption}
+                onOpen={() => setLightboxIndex(idx)}
               />
             ))}
           </div>
         </div>
       </section>
 
-      {/* CSR & Institutional Patronage */}
+      {/* Featured Field Video Dispatches */}
       <section className="band band-alt">
+        <div className="wrap">
+          <SectionHeader
+            eyebrow="Field Reels"
+            title="From Our Sanctuary &amp; Clinics"
+            lead="Recorded treatment sessions and daily shelter life."
+            action={
+              <Link className="btn btn-outline" to="/stories#video-archive">
+                Watch All 14 Field Videos
+              </Link>
+            }
+          />
+          <div className="grid-3">
+            {featuredVideos.map((video) => (
+              <VideoPlate key={video.id} video={video} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CSR & Institutional Patronage */}
+      <section className="band">
         <div className="wrap">
           <SectionHeader
             eyebrow="Institutional Patronage"
@@ -272,6 +291,13 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <MediaLightbox
+        items={featuredGallery}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+      />
     </div>
   );
 }

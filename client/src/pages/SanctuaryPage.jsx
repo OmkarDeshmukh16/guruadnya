@@ -4,6 +4,7 @@ import { PageBanner, SectionHeader } from '../components/SectionHeader.jsx';
 import { ArchivalPlate } from '../components/ArchivalPlate.jsx';
 import { MealSponsorshipGrid } from '../components/MealSponsorshipGrid.jsx';
 import { FormResult } from '../components/FormResult.jsx';
+import { CURATED_PHOTOS } from '../data/mediaAssets.js';
 
 export function SanctuaryPage() {
   const [form, setForm] = useState({
@@ -51,7 +52,11 @@ export function SanctuaryPage() {
           <SectionHeader eyebrow="Residential Wards" title="Three Sanctuaries of Refuge" />
           <div className="grid-3">
             <article className="card">
-              <ArchivalPlate plate="REFUGE I" caption="The Main Sanctuary" />
+              <ArchivalPlate
+                src={CURATED_PHOTOS.sanctuaryMain.src}
+                plate={CURATED_PHOTOS.sanctuaryMain.plate}
+                caption={CURATED_PHOTOS.sanctuaryMain.caption}
+              />
               <h3>The Sanctuary</h3>
               <p className="muted" style={{ marginBottom: 0 }}>
                 A permanent, sheltered home for animals that cannot safely return to life on the
@@ -59,7 +64,11 @@ export function SanctuaryPage() {
               </p>
             </article>
             <article className="card">
-              <ArchivalPlate plate="REFUGE II" caption="Special-Needs Ward" />
+              <ArchivalPlate
+                src={CURATED_PHOTOS.specialNeeds.src}
+                plate={CURATED_PHOTOS.specialNeeds.plate}
+                caption={CURATED_PHOTOS.specialNeeds.caption}
+              />
               <h3>Blind &amp; Special-Needs Wing</h3>
               <p className="muted" style={{ marginBottom: 0 }}>
                 Patient daily care, guided physiotherapy, and attentive companionship for old,
@@ -67,11 +76,15 @@ export function SanctuaryPage() {
               </p>
             </article>
             <article className="card">
-              <ArchivalPlate plate="REFUGE III" caption="Gaushala Enclosure" />
-              <h3>The Gaushala</h3>
+              <ArchivalPlate
+                src={CURATED_PHOTOS.companionWing.src}
+                plate={CURATED_PHOTOS.companionWing.plate}
+                caption={CURATED_PHOTOS.companionWing.caption}
+              />
+              <h3>Companion &amp; Gaushala Care</h3>
               <p className="muted" style={{ marginBottom: 0 }}>
-                A clean, calm enclosure providing fodder, veterinary attention, and shelter for cows
-                and domestic livestock in distress.
+                Safe indoor quarters for rescued dogs and cats alongside Gaushala outreach for
+                cows and domestic livestock in distress.
               </p>
             </article>
           </div>

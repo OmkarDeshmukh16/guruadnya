@@ -2,11 +2,15 @@ import React from 'react';
 import { useTrust } from '../context/TrustContext.jsx';
 import { PageBanner, SectionHeader } from '../components/SectionHeader.jsx';
 import { ArchivalPlate } from '../components/ArchivalPlate.jsx';
+import { VideoPlate } from '../components/MediaViewer.jsx';
 import { CORE_PILLARS, TREATMENT_UNITS } from '../data/programContent.js';
+import { CURATED_PHOTOS, FIELD_VIDEOS } from '../data/mediaAssets.js';
 
 export function WorkPage() {
   const { trust } = useTrust();
   const reportUrl = trust?.socials?.annualReportUrl;
+  const treatmentVideo = FIELD_VIDEOS.find((v) => v.id === 'treatment') || FIELD_VIDEOS[0];
+  const recoveryVideos = FIELD_VIDEOS.filter((v) => v.id !== treatmentVideo?.id).slice(0, 2);
 
   return (
     <div>
@@ -22,7 +26,7 @@ export function WorkPage() {
           <div className="grid-3">
             {CORE_PILLARS.map((item) => (
               <article className="card" key={item.title}>
-                <ArchivalPlate plate={item.plate} caption={item.title} />
+                <ArchivalPlate src={item.image} plate={item.plate} caption={item.title} />
                 <h3>{item.title}</h3>
                 <p className="muted" style={{ marginBottom: 0 }}>
                   {item.summary}
@@ -43,7 +47,7 @@ export function WorkPage() {
           <div className="grid-3">
             {TREATMENT_UNITS.map((unit) => (
               <article className="card card-accent-top" key={unit.title}>
-                <ArchivalPlate plate={unit.plate} caption={unit.title} />
+                <ArchivalPlate src={unit.image} plate={unit.plate} caption={unit.title} />
                 <h3>{unit.title}</h3>
                 <p className="muted" style={{ marginBottom: 0 }}>
                   {unit.summary}
@@ -54,7 +58,25 @@ export function WorkPage() {
         </div>
       </section>
 
-      <section className="band">
+      {treatmentVideo && (
+        <section className="band">
+          <div className="wrap">
+            <SectionHeader
+              eyebrow="Clinical Footage"
+              title="Treatment &amp; Recovery in Practice"
+              lead="Direct recordings from clinical wound dressing and rehabilitation wards."
+            />
+            <div className="grid-3">
+              <VideoPlate video={treatmentVideo} />
+              {recoveryVideos.map((v) => (
+                <VideoPlate key={v.id} video={v} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="band band-alt">
         <div className="wrap">
           <SectionHeader
             eyebrow="Preventive Public Health"
@@ -62,8 +84,9 @@ export function WorkPage() {
           />
           <div className="split-layout">
             <ArchivalPlate
-              plate="ABC PROGRAMME"
-              caption="Animal Birth Control & Immunisation Drive"
+              src={CURATED_PHOTOS.abcFeature.src}
+              plate={CURATED_PHOTOS.abcFeature.plate}
+              caption={CURATED_PHOTOS.abcFeature.caption}
             />
             <div>
               <p className="lead" style={{ color: 'var(--ink)' }}>
@@ -80,7 +103,7 @@ export function WorkPage() {
         </div>
       </section>
 
-      <section className="band band-alt">
+      <section className="band">
         <div className="wrap">
           <SectionHeader
             eyebrow="Annual Disclosure"

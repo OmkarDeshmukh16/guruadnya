@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { api } from '../api/client.js';
 import { PageBanner, SectionHeader } from '../components/SectionHeader.jsx';
 import { ArchivalPlate } from '../components/ArchivalPlate.jsx';
-import { FIELD_ARCHIVE_PLATES } from '../data/programContent.js';
+import { MediaLightbox, VideoPlate } from '../components/MediaViewer.jsx';
+import { FIELD_GALLERY, FIELD_VIDEOS, STORY_PHOTOS } from '../data/mediaAssets.js';
 
 const CATEGORIES = ['All', 'Rescue & Trauma', 'Dermatology Ward', 'Adoption & Sanctuary'];
 
@@ -10,6 +11,7 @@ export function StoriesPage() {
   const [category, setCategory] = useState('All');
   const [stories, setStories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -33,8 +35,8 @@ export function StoriesPage() {
   return (
     <div>
       <PageBanner
-        eyebrow="Case Records"
-        title="Success Stories"
+        eyebrow="Case Records & Visual Archive"
+        title="Success Stories &amp; Field Archive"
         lead="Behind every recorded statistic is an individual animal granted recovery, dignity, and a second chance."
       />
 
@@ -63,7 +65,11 @@ export function StoriesPage() {
             <div className="grid-3">
               {stories.map((story) => (
                 <article className="card card-accent-top" key={story.slug}>
-                  <ArchivalPlate plate={story.plateNumber} caption={story.category} />
+                  <ArchivalPlate
+                    src={STORY_PHOTOS[story.slug]}
+                    plate={story.plateNumber}
+                    caption={story.category}
+                  />
                   <div className="story-meta">
                     <span className="eyebrow" style={{ marginBottom: 0 }}>
                       {story.category}
@@ -83,14 +89,46 @@ export function StoriesPage() {
 
       <section className="band band-alt">
         <div className="wrap">
-          <SectionHeader eyebrow="Field Plates" title="Photographic Gallery" />
+          <SectionHeader
+            eyebrow="Photographic Plates"
+            title="Sanctuary &amp; Rescue Gallery"
+            lead="Sixteen documented moments across street rescues, diagnostic clinics, recovery wards, and sanctuary rest. Click any plate to inspect."
+          />
           <div className="grid-4">
-            {FIELD_ARCHIVE_PLATES.map((plate) => (
-              <ArchivalPlate key={plate.plate} plate={plate.plate} caption={plate.caption} />
+            {FIELD_GALLERY.map((plate, idx) => (
+              <ArchivalPlate
+                key={plate.plate}
+                src={plate.src}
+                plate={plate.plate}
+                caption={plate.caption}
+                onOpen={() => setLightboxIndex(idx)}
+              />
             ))}
           </div>
         </div>
       </section>
+
+      <section className="band" id="video-archive">
+        <div className="wrap">
+          <SectionHeader
+            eyebrow="Motion Archive"
+            title="Field &amp; Treatment Video Dispatches"
+            lead="Complete set of fourteen recorded clips from veterinary treatments, ward care, and everyday shelter life."
+          />
+          <div className="grid-3">
+            {FIELD_VIDEOS.map((video) => (
+              <VideoPlate key={video.id} video={video} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <MediaLightbox
+        items={FIELD_GALLERY}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+      />
     </div>
   );
 }
