@@ -29,6 +29,8 @@ export function vid(name) {
   return VIDEOS[name] || '';
 }
 
+export const TRUST_LOGO = img('guru-aadnya-logo.jpg') || '/logo.jpg';
+
 // Curated unique photographs mapped by context (duplicates d(5)/d(29) and d(27) excluded)
 export const CURATED_PHOTOS = {
   heroFeature: {

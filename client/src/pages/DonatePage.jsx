@@ -314,7 +314,9 @@ export function DonatePage() {
           />
           <p className="muted" style={{ marginBottom: 0 }}>
             Direct correspondence:{' '}
-            {trust?.contact?.email || 'Institutional correspondence email pending publication.'}
+            <a href={`mailto:${trust?.contact?.email || 'guruadnya4wellbeing@gmail.com'}`}>
+              {trust?.contact?.email || 'guruadnya4wellbeing@gmail.com'}
+            </a>
           </p>
         </div>
       </section>

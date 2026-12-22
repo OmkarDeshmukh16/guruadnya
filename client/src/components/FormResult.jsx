@@ -33,13 +33,13 @@ export function FormResult({ result, error }) {
   return (
     <div className="form-status" aria-live="polite">
       <p style={{ marginBottom: '8px' }}>
-        <strong>Recorded with the Trust Desk</strong>
+        <strong>Sent to Guru Aadnya Trust Desk</strong>
         {result.id ? ` · Reference #${String(result.id).slice(-6).toUpperCase()}` : ''}
       </p>
       <p className="muted" style={{ fontSize: '0.9rem', marginBottom: '8px' }}>
         {waHref
-          ? 'Your entry has been logged. You may also dispatch this formatted summary directly via WhatsApp.'
-          : 'Your entry has been recorded in our registry. You may copy the formal summary below for your records.'}
+          ? 'Your submission has been forwarded to guruadnya4wellbeing@gmail.com. You may also dispatch this formatted summary directly via WhatsApp.'
+          : 'Your submission has been forwarded to guruadnya4wellbeing@gmail.com. You may copy the formal summary below for your records.'}
       </p>
       <textarea
         className="dispatch-preview"

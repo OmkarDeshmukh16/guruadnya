@@ -4,6 +4,7 @@ import { useTrust } from '../context/TrustContext.jsx';
 import { SeoHead } from '../components/SeoHead.jsx';
 import { PageBanner, SectionHeader } from '../components/SectionHeader.jsx';
 import { ArchivalPlate } from '../components/ArchivalPlate.jsx';
+import { CrestMark } from '../components/CrestMark.jsx';
 import { Reveal } from '../components/Reveal.jsx';
 import { VALUES_CHARTER } from '../data/programContent.js';
 import { CURATED_PHOTOS, TEAM_PHOTOS } from '../data/mediaAssets.js';
@@ -32,6 +33,9 @@ export function AboutPage() {
         <div className="wrap">
           <Reveal>
             <div className="mother-charter">
+              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
+                <CrestMark size={72} tone="light" />
+              </div>
               <span className="eyebrow eyebrow-light" style={{ justifyContent: 'center' }}>
                 Parent Institution
               </span>

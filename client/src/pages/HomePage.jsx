@@ -7,6 +7,7 @@ import { SectionHeader } from '../components/SectionHeader.jsx';
 import { ArchivalPlate } from '../components/ArchivalPlate.jsx';
 import { MealSponsorshipGrid } from '../components/MealSponsorshipGrid.jsx';
 import { MediaLightbox } from '../components/MediaViewer.jsx';
+import { AboutImageSlider } from '../components/AboutImageSlider.jsx';
 import { AnimatedStat, Reveal } from '../components/Reveal.jsx';
 import { RescueReportForm, VolunteerForm } from '../components/Forms.jsx';
 import {
@@ -27,15 +28,15 @@ import {
   WhatsAppIcon,
   YouTubeIcon,
 } from '../components/Icons.jsx';
-import { ACTIVITY_CARDS, VALUES_CHARTER } from '../data/programContent.js';
+import { ACTIVITY_CARDS, DEFAULT_STORIES, VALUES_CHARTER } from '../data/programContent.js';
 import { CURATED_PHOTOS, FIELD_GALLERY, STORY_PHOTOS } from '../data/mediaAssets.js';
 
 const STAT_ICONS = [StethoscopeIcon, PawIcon, BowlIcon, UsersIcon];
 
 export function HomePage() {
   const { trust } = useTrust();
-  const [stories, setStories] = useState([]);
-  const [storiesLoading, setStoriesLoading] = useState(true);
+  const [stories, setStories] = useState(DEFAULT_STORIES);
+  const [storiesLoading, setStoriesLoading] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [activeFormTab, setActiveFormTab] = useState('report');
 
@@ -44,10 +45,12 @@ export function HomePage() {
     api
       .getStories('All')
       .then((res) => {
-        if (active) setStories(res.data || []);
+        if (active && Array.isArray(res.data) && res.data.length > 0) {
+          setStories(res.data);
+        }
       })
       .catch(() => {
-        if (active) setStories([]);
+        if (active) setStories(DEFAULT_STORIES);
       })
       .finally(() => {
         if (active) setStoriesLoading(false);
@@ -58,10 +61,10 @@ export function HomePage() {
   }, []);
 
   const stats = trust?.stats || [
-    { key: 'operated', label: 'Animals Operated', value: '—' },
-    { key: 'treated', label: 'Animals Treated', value: '—' },
-    { key: 'meals', label: 'Meals Served', value: '—' },
-    { key: 'founded', label: 'Year Established', value: '—' },
+    { key: 'operated', label: 'Animals Operated', value: '1100+' },
+    { key: 'treated', label: 'Animals Treated', value: '500+' },
+    { key: 'meals', label: 'Meals Served', value: '1000' },
+    { key: 'founded', label: 'Year Established', value: '2023' },
   ];
   const hasPlaceholderStats = stats.some((s) => !s.value || s.value === '—');
 
@@ -72,8 +75,8 @@ export function HomePage() {
   const featuredGallery = FIELD_GALLERY.slice(0, 8);
   const waHref = contact.whatsapp
     ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
-        'Hello Guru Aadnya Charitable Trust, I would like to help or report an animal in need.'
-      )}`
+      'Hello Guru Aadnya Charitable Trust, I would like to help or report an animal in need.'
+    )}`
     : null;
 
   return (
@@ -152,19 +155,7 @@ export function HomePage() {
         <div className="wrap">
           <Reveal>
             <div className="split-layout">
-              <div className="about-media-stack">
-                <div className="about-main-photo portrait">
-                  <img
-                    src={CURATED_PHOTOS.founderPortrait.src}
-                    alt={CURATED_PHOTOS.founderPortrait.caption}
-                    loading="lazy"
-                  />
-                </div>
-                <div className="about-caption-pill">
-                  <span>{CURATED_PHOTOS.founderPortrait.caption}</span>
-                  <strong>Guru Aadnya</strong>
-                </div>
-              </div>
+              <AboutImageSlider />
 
               <div>
                 <span className="eyebrow">About Guru Aadnya</span>
@@ -175,7 +166,10 @@ export function HomePage() {
                 </p>
                 <p className="muted">
                   {trust?.founder?.note ||
-                    'Established on a straightforward conviction: that civic dignity is measured by how we care for the most vulnerable lives on our streets. From our earliest street-side rescues to dedicated rehabilitation wards, every animal is met with patience, clinical rigour, and respect.'}
+                    'Our feeding journey began during the lockdown when every shop, hotel, and roadside tapri suddenly shut for three continuous days—and we realised the true meaning of hunger. That moment led us to feed 1,000+ street dogs continuously for 2.5 years and build a sanctuary where every vulnerable life is met with patience, clinical care, and respect.'}
+                </p>
+                <p style={{ fontWeight: 600, color: 'var(--forest)', marginBottom: '4px' }}>
+                  President: {trust?.founder?.name || 'Mr. Ritesh Ghodke'}
                 </p>
 
                 <div className="values-mini-grid">
@@ -431,7 +425,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 8: Donation Section */}
+      {/* SECTION 8: Donation Section 
       <section className="band band-alt" id="donate">
         <div className="wrap">
           <Reveal>
@@ -510,9 +504,9 @@ export function HomePage() {
 
           <MealSponsorshipGrid />
         </div>
-      </section>
+      </section> */}
 
-      {/* SECTION 9: Testimonials */}
+      {/* SECTION 9: Testimonials 
       <section className="band" id="testimonials">
         <div className="wrap">
           <Reveal>
@@ -538,7 +532,7 @@ export function HomePage() {
             </div>
           </Reveal>
         </div>
-      </section>
+      </section>*/}
 
       {/* SECTION 10: Contact Section */}
       <section className="band band-alt" id="contact">
@@ -565,7 +559,11 @@ export function HomePage() {
                   <div>
                     <span className="contact-detail-label">Phone / Helpline</span>
                     <span className="contact-detail-value">
-                      {contact.phone || 'Number pending publication'}
+                      {contact.phone ? (
+                        <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a>
+                      ) : (
+                        '+91 91305 96695'
+                      )}
                     </span>
                   </div>
                 </li>
@@ -614,24 +612,12 @@ export function HomePage() {
               </div>
 
               <div className="social-row">
-                {socials.instagram ? (
-                  <a className="social-pill" href={socials.instagram} target="_blank" rel="noopener noreferrer">
-                    <InstagramIcon /> Instagram
-                  </a>
-                ) : (
-                  <span className="social-pill is-pending">
-                    <InstagramIcon /> Instagram pending
-                  </span>
-                )}
-                {socials.youtube ? (
-                  <a className="social-pill" href={socials.youtube} target="_blank" rel="noopener noreferrer">
-                    <YouTubeIcon /> YouTube
-                  </a>
-                ) : (
-                  <span className="social-pill is-pending">
-                    <YouTubeIcon /> YouTube pending
-                  </span>
-                )}
+
+                <a className="social-pill" href="https://www.instagram.com/guruadnya4wellbeing?cnvx=Z2NmdXVzb3F4Mm1q" target="_blank" rel="noopener noreferrer">
+                  <InstagramIcon /> Instagram
+                </a>
+
+
               </div>
             </aside>
 

@@ -27,7 +27,7 @@ export const CORE_PILLARS = [
     title: 'Feeding Drives',
     image: CURATED_PHOTOS.feedingDrives.src,
     summary:
-      'Scheduled daily nourishment rounds sustaining street-dwelling and recovering animals across neighbourhoods.',
+      'Born during the 3-day lockdown shutdown—feeding 1,000+ street dogs across 2.5 years and continuing daily nourishment rounds.',
   },
   {
     plate: 'DIVISION V',
@@ -123,7 +123,7 @@ export const ACTIVITY_CARDS = [
     title: 'Feeding Drives',
     image: CURATED_PHOTOS.feedingDrives.src,
     summary:
-      'Scheduled daily nourishment rounds sustaining street-dwelling and recovering animals across neighbourhoods.',
+      'Started when shops, hotels, and tapris closed for 3 days in lockdown—feeding 1,000+ street dogs for 2.5 years and continuing daily rounds.',
     to: '/feeding-drives',
   },
   {
@@ -157,5 +157,38 @@ export const ACTIVITY_CARDS = [
     summary:
       'School seminars, civic workshops, and neighbourhood stewardship led through HumBha.',
     to: '/about#initiatives',
+  },
+];
+
+export const DEFAULT_STORIES = [
+  {
+    slug: 'highway-trauma-recovery',
+    category: 'Rescue & Trauma',
+    plateNumber: 'PLATE I',
+    title: 'Roadside Trauma & Orthopaedic Recovery',
+    summary:
+      'Rescued after a late-evening roadside collision, stabilised through emergency orthopaedic care, and rehabilitated over eight weeks until walking steadily again.',
+    outcome: 'Recovered & Rehomed',
+    featured: true,
+  },
+  {
+    slug: 'mange-rehabilitation',
+    category: 'Dermatology Ward',
+    plateNumber: 'PLATE II',
+    title: 'Long-Term Skin & Nutritional Rehabilitation',
+    summary:
+      'Admitted with severe mange and malnutrition into our isolated skin-care ward; treated with medicated baths, targeted nutrition, and patient daily care.',
+    outcome: 'Full Coat Restoration',
+    featured: true,
+  },
+  {
+    slug: 'special-needs-sanctuary',
+    category: 'Adoption & Sanctuary',
+    plateNumber: 'PLATE III',
+    title: 'Permanent Sanctuary & Home Placement',
+    summary:
+      'Following thorough home checks and family introductions, recovered residents transition into vetted households—while elderly and blind dogs remain cared for at our sanctuary.',
+    outcome: 'Lifelong Stewardship',
+    featured: true,
   },
 ];

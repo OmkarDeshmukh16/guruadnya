@@ -50,7 +50,7 @@ export function ReportPage() {
                 attending an active emergency.
               </p>
               <p style={{ marginBottom: waHref ? '16px' : 0, fontWeight: 600 }}>
-                Rescue WhatsApp Desk: {trust?.contact?.phone || 'Number pending publication'}
+                Rescue WhatsApp Desk: {trust?.contact?.phone || '+91 91305 96695'}
               </p>
               {waHref && (
                 <a className="btn btn-whatsapp btn-sm" href={waHref} target="_blank" rel="noopener noreferrer">

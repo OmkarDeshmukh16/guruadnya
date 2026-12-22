@@ -46,7 +46,7 @@ export function ContactPage() {
               <span className="eyebrow eyebrow-light">Direct Details</span>
               <h3>Guru Aadnya Charitable Trust</h3>
               <p className="muted" style={{ fontSize: '0.92rem' }}>
-                Contact details, map location, and social handles are administrator-configured.
+                President: {trust?.founder?.name || 'Mr. Ritesh Ghodke'}
               </p>
 
               <ul className="contact-detail-list">
@@ -55,7 +55,7 @@ export function ContactPage() {
                   <div>
                     <span className="contact-detail-label">Sanctuary Address</span>
                     <span className="contact-detail-value">
-                      {contact.address || 'Address pending publication'}
+                      {contact.address || '107, Godambewadi 1, Hinjewadi, Tal. Mulshi, Pune - 412115'}
                     </span>
                   </div>
                 </li>
@@ -64,7 +64,11 @@ export function ContactPage() {
                   <div>
                     <span className="contact-detail-label">Telephone / WhatsApp</span>
                     <span className="contact-detail-value">
-                      {contact.phone || 'Number pending publication'}
+                      {contact.phone ? (
+                        <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a>
+                      ) : (
+                        '+91 91305 96695'
+                      )}
                     </span>
                   </div>
                 </li>
@@ -73,11 +77,9 @@ export function ContactPage() {
                   <div>
                     <span className="contact-detail-label">Electronic Mail</span>
                     <span className="contact-detail-value">
-                      {contact.email ? (
-                        <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                      ) : (
-                        'Email pending publication'
-                      )}
+                      <a href={`mailto:${contact.email || 'guruadnya4wellbeing@gmail.com'}`}>
+                        {contact.email || 'guruadnya4wellbeing@gmail.com'}
+                      </a>
                     </span>
                   </div>
                 </li>

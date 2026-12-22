@@ -23,8 +23,8 @@ export const DEFAULT_TRUST_DATA = {
   stats: [
     { key: 'operated', label: 'Animals Operated', value: '—' },
     { key: 'treated', label: 'Animals Treated', value: '—' },
-    { key: 'meals', label: 'Meals Served', value: '—' },
-    { key: 'founded', label: 'Year Established', value: '—' },
+    { key: 'meals', label: 'Dogs Fed (2.5-Yr Lockdown)', value: '1,000+' },
+    { key: 'founded', label: 'Feeding Journey', value: '2.5+ Years' },
   ],
   mealTiers: [
     {
@@ -47,11 +47,12 @@ export const DEFAULT_TRUST_DATA = {
     },
   ],
   contact: {
-    phone: '',
-    whatsapp: '',
-    email: '',
-    address: '',
-    mapUrl: '',
+    phone: '+91 91305 96695',
+    whatsapp: '919130596695',
+    email: 'guruadnya4wellbeing@gmail.com',
+    address: '107, Godambewadi 1, Hinjewadi, Tal. Mulshi, Pune - 412115',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=107+Godambewadi+1+Hinjewadi+Tal+Mulshi+Pune+412115',
   },
   bank: {
     accountName: 'Guru Aadnya Charitable Trust',
@@ -72,18 +73,23 @@ export const DEFAULT_TRUST_DATA = {
     annualReportUrl: '',
   },
   founder: {
-    name: 'Founder & Managing Trustee',
+    name: 'Mr. Ritesh Ghodke (Founder & President)',
     note:
-      'Established on a straightforward conviction: that civic dignity is measured by how we care for the most vulnerable lives on our streets. From our earliest street-side rescues to dedicated rehabilitation wards, every animal is met with patience, clinical rigour, and respect.',
+      'Our feeding journey began during the lockdown when every shop, hotel, and roadside tapri suddenly shut for three continuous days—and we realised the true meaning of hunger. That moment led us to feed 1,000+ street dogs continuously for 2.5 years and build a sanctuary where every vulnerable life is met with patience, clinical care, and respect.',
   },
   milestones: [
+    {
+      period: 'Lockdown Origin · 2.5 Years',
+      detail:
+        'When all shops, hotels, and tapris suddenly closed for 3 continuous days, we realised the meaning of hunger and fed 1,000+ street dogs continuously for 2.5 years.',
+    },
     { period: 'Phase I', detail: 'Guru Aadnya Charitable Trust formally established.' },
     { period: 'Phase II', detail: "DOG'G (Door Open for Goodwork, GuruAadnya) commenced rescue and medical outreach." },
     { period: 'Phase III', detail: 'HumBha (Hum Bhartiya) launched to organise neighbourhood stewardship.' },
     { period: 'Phase IV', detail: 'Dedicated sanctuary, special-needs ward, and Gaushala expansion.' },
   ],
   team: [
-    { role: 'Founder & President', name: 'Trustee Chair' },
+    { role: 'Founder & President', name: 'Mr. Ritesh Ghodke' },
     { role: 'Co-Founder', name: 'Managing Trustee' },
     { role: 'Chief Veterinarian', name: 'Veterinary Lead' },
     { role: 'Outreach Manager', name: 'Community Director' },
@@ -91,9 +97,9 @@ export const DEFAULT_TRUST_DATA = {
     { role: 'Senior Animal Caretaker', name: 'Sanctuary Warden' },
   ],
   dropOffPoints: [
-    { area: 'Central Ward', contactPerson: 'Coordinating Volunteer', phone: 'To be updated' },
-    { area: 'Western Suburbs', contactPerson: 'Coordinating Volunteer', phone: 'To be updated' },
-    { area: 'Sanctuary Gate', contactPerson: 'Receiving Desk', phone: 'To be updated' },
+    { area: 'Hinjewadi Sanctuary Gate (Tal. Mulshi, Pune - 412115)', contactPerson: 'Mr. Ritesh Ghodke', phone: '+91 91305 96695' },
+    { area: 'Central Pune Ward', contactPerson: 'Coordinating Volunteer', phone: '+91 91305 96695' },
+    { area: 'Western Suburbs', contactPerson: 'Coordinating Volunteer', phone: '+91 91305 96695' },
   ],
 };
 

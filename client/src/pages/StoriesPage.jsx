@@ -5,25 +5,33 @@ import { SeoHead } from '../components/SeoHead.jsx';
 import { PageBanner, SectionHeader } from '../components/SectionHeader.jsx';
 import { MediaLightbox, VideoPlate } from '../components/MediaViewer.jsx';
 import { CURATED_PHOTOS, FIELD_GALLERY, FIELD_VIDEOS, STORY_PHOTOS } from '../data/mediaAssets.js';
+import { DEFAULT_STORIES } from '../data/programContent.js';
 
 const CATEGORIES = ['All', 'Rescue & Trauma', 'Dermatology Ward', 'Adoption & Sanctuary'];
 
+function filterFallbackStories(cat) {
+  if (!cat || cat === 'All') return DEFAULT_STORIES;
+  return DEFAULT_STORIES.filter((s) => s.category === cat);
+}
+
 export function StoriesPage() {
   const [category, setCategory] = useState('All');
-  const [stories, setStories] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [stories, setStories] = useState(DEFAULT_STORIES);
+  const [loading, setLoading] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
+    setStories(filterFallbackStories(category));
     api
       .getStories(category)
       .then((res) => {
-        if (active) setStories(res.data || []);
+        if (active && Array.isArray(res.data) && res.data.length > 0) {
+          setStories(res.data);
+        }
       })
       .catch(() => {
-        if (active) setStories([]);
+        if (active) setStories(filterFallbackStories(category));
       })
       .finally(() => {
         if (active) setLoading(false);

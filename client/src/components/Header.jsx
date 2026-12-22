@@ -58,7 +58,14 @@ export function Header() {
           <span>
             Injured Animal?{' '}
             <Link to="/report">Report a Rescue</Link>
-            {trust?.contact?.phone ? ` · ${trust.contact.phone}` : ''}
+            {trust?.contact?.phone ? (
+              <>
+                {' · '}
+                <a href={`tel:${trust.contact.phone.replace(/\s+/g, '')}`}>
+                  {trust.contact.phone}
+                </a>
+              </>
+            ) : null}
           </span>
         </div>
       </div>

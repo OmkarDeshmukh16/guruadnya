@@ -6,9 +6,11 @@ import { InstagramIcon, YouTubeIcon } from './Icons.jsx';
 
 export function Footer() {
   const { trust } = useTrust();
-  const email = trust?.contact?.email || 'Email pending update';
-  const phone = trust?.contact?.phone || 'Helpline pending update';
-  const address = trust?.contact?.address || 'Address pending publication';
+  const email = trust?.contact?.email || 'guruadnya4wellbeing@gmail.com';
+  const phone = trust?.contact?.phone || '+91 91305 96695';
+  const address =
+    trust?.contact?.address || '107, Godambewadi 1, Hinjewadi, Tal. Mulshi, Pune - 412115';
+  const president = trust?.founder?.name || 'Mr. Ritesh Ghodke (Founder & President)';
   const regNo =
     trust?.bank?.regNo || '12A & 80G registration particulars pending update';
   const socials = trust?.socials || {};
@@ -33,24 +35,11 @@ export function Footer() {
               and civic compassion.
             </p>
             <div className="social-row">
-              {socials.instagram ? (
-                <a className="social-pill" href={socials.instagram} target="_blank" rel="noopener noreferrer">
-                  <InstagramIcon /> Instagram
-                </a>
-              ) : (
-                <Link className="social-pill is-pending" to="/contact">
-                  <InstagramIcon /> Instagram
-                </Link>
-              )}
-              {socials.youtube ? (
-                <a className="social-pill" href={socials.youtube} target="_blank" rel="noopener noreferrer">
-                  <YouTubeIcon /> YouTube
-                </a>
-              ) : (
-                <Link className="social-pill is-pending" to="/contact">
-                  <YouTubeIcon /> YouTube
-                </Link>
-              )}
+
+              <a className="social-pill" href="https://www.instagram.com/guruadnya4wellbeing?cnvx=Z2NmdXVzb3F4Mm1q" target="_blank" rel="noopener noreferrer">
+                <InstagramIcon /> Instagram
+              </a>
+
             </div>
           </div>
 
@@ -81,8 +70,15 @@ export function Footer() {
           <div>
             <h4>Contact Details</h4>
             <ul className="footer-links" style={{ fontSize: '0.9rem' }}>
-              <li><strong style={{ color: 'var(--on-dark)' }}>Phone / WhatsApp:</strong> {phone}</li>
-              <li><strong style={{ color: 'var(--on-dark)' }}>Email:</strong> {email}</li>
+              <li><strong style={{ color: 'var(--on-dark)' }}>President:</strong> {president}</li>
+              <li>
+                <strong style={{ color: 'var(--on-dark)' }}>Phone / WhatsApp:</strong>{' '}
+                <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a>
+              </li>
+              <li>
+                <strong style={{ color: 'var(--on-dark)' }}>Email:</strong>{' '}
+                <a href={`mailto:${email}`}>{email}</a>
+              </li>
               <li><strong style={{ color: 'var(--on-dark)' }}>Location:</strong> {address}</li>
             </ul>
             <div style={{ marginTop: '18px' }}>

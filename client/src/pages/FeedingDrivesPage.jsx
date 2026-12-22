@@ -31,12 +31,17 @@ export function FeedingDrivesPage() {
           <Reveal>
             <div className="split-layout">
               <div>
-                <span className="eyebrow">Daily Rounds</span>
-                <h2>Nourishment Is the First Step to Recovery</h2>
+                <span className="eyebrow">Lockdown Origin · 2.5 Years · 1,000+ Dogs Fed</span>
+                <h2>Where We Realised the Meaning of Hunger</h2>
                 <p className="muted">
-                  Scheduled daily nourishment rounds sustain street-dwelling and recovering
-                  animals across neighbourhoods, alongside specialised recovery diets for animals
-                  admitted into our medical and sanctuary wards.
+                  Our feeding journey began during the lockdown, when every shop, hotel, and
+                  roadside tapri suddenly closed for three continuous days. Seeing street animals
+                  left without a single source of food made us realise the true meaning of hunger.
+                </p>
+                <p className="muted">
+                  From that day onward, we fed <strong>1,000+ street dogs continuously over 2.5 years</strong>,
+                  and today our scheduled nourishment rounds continue across neighbourhoods alongside
+                  specialised recovery diets in our sanctuary wards.
                 </p>
                 <ul className="donate-impact-list">
                   <li>
