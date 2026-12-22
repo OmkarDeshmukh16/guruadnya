@@ -1,9 +1,12 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useTrust } from '../context/TrustContext.jsx';
+import { SeoHead } from '../components/SeoHead.jsx';
 import { PageBanner, SectionHeader } from '../components/SectionHeader.jsx';
 import { ArchivalPlate } from '../components/ArchivalPlate.jsx';
 import { VideoPlate } from '../components/MediaViewer.jsx';
-import { CORE_PILLARS, TREATMENT_UNITS } from '../data/programContent.js';
+import { ArrowRightIcon } from '../components/Icons.jsx';
+import { ACTIVITY_CARDS, TREATMENT_UNITS } from '../data/programContent.js';
 import { CURATED_PHOTOS, FIELD_VIDEOS } from '../data/mediaAssets.js';
 
 export function WorkPage() {
@@ -14,30 +17,43 @@ export function WorkPage() {
 
   return (
     <div>
+      <SeoHead
+        title="Our Activities"
+        description="Explore all animal rescue, feeding drives, medical treatment, vaccination awareness, adoption, and community outreach programmes at Guru Aadnya."
+      />
       <PageBanner
         eyebrow="Field & Clinical Operations"
-        title="Our Work"
+        title="Our Activities"
         lead="Round-the-clock stewardship—from the first distress call through surgical recovery and safe placement."
+        bgImage={CURATED_PHOTOS.surgeryCare.src}
       />
 
       <section className="band">
         <div className="wrap">
           <SectionHeader eyebrow="Core Programmes" title="Six Pillars of Field Action" />
           <div className="grid-3">
-            {CORE_PILLARS.map((item) => (
-              <article className="card" key={item.title}>
-                <ArchivalPlate src={item.image} plate={item.plate} caption={item.title} />
-                <h3>{item.title}</h3>
-                <p className="muted" style={{ marginBottom: 0 }}>
-                  {item.summary}
-                </p>
+            {ACTIVITY_CARDS.map((item) => (
+              <article className="card activity-card" key={item.title}>
+                <div className="activity-card-media">
+                  <img src={item.image} alt={item.title} loading="lazy" />
+                  <span className="activity-tag">{item.tag}</span>
+                </div>
+                <div className="activity-card-body">
+                  <h3>{item.title}</h3>
+                  <p className="muted" style={{ marginBottom: 0 }}>
+                    {item.summary}
+                  </p>
+                  <Link className="activity-link" to={item.to}>
+                    Learn More <ArrowRightIcon />
+                  </Link>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="band band-alt">
+      <section className="band band-alt" id="treatment-units">
         <div className="wrap">
           <SectionHeader
             eyebrow="Veterinary Infrastructure"
@@ -76,20 +92,28 @@ export function WorkPage() {
         </section>
       )}
 
-      <section className="band band-alt">
+      <section className="band band-sage" id="vaccination">
         <div className="wrap">
           <SectionHeader
             eyebrow="Preventive Public Health"
             title="Sterilisation &amp; Anti-Rabies Immunisation"
           />
           <div className="split-layout">
-            <ArchivalPlate
-              src={CURATED_PHOTOS.abcFeature.src}
-              plate={CURATED_PHOTOS.abcFeature.plate}
-              caption={CURATED_PHOTOS.abcFeature.caption}
-            />
+            <div className="about-media-stack">
+              <div className="about-main-photo">
+                <img
+                  src={CURATED_PHOTOS.abcFeature.src}
+                  alt={CURATED_PHOTOS.abcFeature.caption}
+                  loading="lazy"
+                />
+              </div>
+              <div className="about-caption-pill">
+                <span>{CURATED_PHOTOS.abcFeature.caption}</span>
+                <strong>ABC Drive</strong>
+              </div>
+            </div>
             <div>
-              <p className="lead" style={{ color: 'var(--ink)' }}>
+              <p className="lead" style={{ color: 'var(--forest-deep)' }}>
                 Humane population management and community immunity.
               </p>
               <p className="muted">
@@ -98,6 +122,14 @@ export function WorkPage() {
                 sterilised under our programme receives anti-rabies vaccination and supervised
                 post-operative convalescence prior to returning to its territory.
               </p>
+              <div className="btn-row" style={{ marginTop: '20px' }}>
+                <Link className="btn" to="/donate">
+                  Fund a Vaccination Drive
+                </Link>
+                <Link className="btn btn-outline" to="/volunteer">
+                  Help With Outreach
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -109,7 +141,7 @@ export function WorkPage() {
             eyebrow="Annual Disclosure"
             title="Programmes, Milestones &amp; Annual Report"
           />
-          <p className="muted" style={{ marginBottom: '16px' }}>
+          <p className="muted" style={{ marginBottom: 0 }}>
             {reportUrl ? (
               <a className="btn" href={reportUrl} target="_blank" rel="noopener noreferrer">
                 Download Annual Impact Report (PDF)

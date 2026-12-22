@@ -2,55 +2,94 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTrust } from '../context/TrustContext.jsx';
 import { CrestMark } from './CrestMark.jsx';
+import { InstagramIcon, YouTubeIcon } from './Icons.jsx';
 
 export function Footer() {
   const { trust } = useTrust();
-  const email = trust?.contact?.email || 'Trust correspondence address pending';
+  const email = trust?.contact?.email || 'Email pending update';
   const phone = trust?.contact?.phone || 'Helpline pending update';
+  const address = trust?.contact?.address || 'Address pending publication';
   const regNo =
-    trust?.bank?.regNo || '12A & 80G registration particulars pending confirmation';
+    trust?.bank?.regNo || '12A & 80G registration particulars pending update';
+  const socials = trust?.socials || {};
 
   return (
     <footer className="site-footer">
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '14px' }}>
-              <CrestMark size={46} tone="light" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
+              <CrestMark size={48} tone="light" />
               <div>
-                <h3 style={{ marginBottom: 0 }}>Guru Aadnya Charitable Trust</h3>
-                <span className="eyebrow" style={{ marginBottom: 0, color: '#C8A967' }}>
-                  DOG&apos;G · HumBha
+                <h3 style={{ marginBottom: 0, fontSize: '1.5rem' }}>Guru Aadnya</h3>
+                <span className="eyebrow eyebrow-light no-line" style={{ marginBottom: 0 }}>
+                  Charitable Trust · DOG&apos;G &amp; HumBha
                 </span>
               </div>
             </div>
-            <p style={{ fontSize: '0.92rem' }}>
+            <p style={{ fontSize: '0.92rem', maxWidth: '38ch' }}>
               Mother organisation uniting DOG&apos;G (Door Open for Goodwork, GuruAadnya) and
-              HumBha (Hum Bhartiya) in dedicated animal rescue, clinical rehabilitation,
-              sanctuary stewardship, and civic compassion.
+              HumBha (Hum Bhartiya) in animal rescue, veterinary rehabilitation, daily feeding,
+              and civic compassion.
             </p>
+            <div className="social-row">
+              {socials.instagram ? (
+                <a className="social-pill" href={socials.instagram} target="_blank" rel="noopener noreferrer">
+                  <InstagramIcon /> Instagram
+                </a>
+              ) : (
+                <Link className="social-pill is-pending" to="/contact">
+                  <InstagramIcon /> Instagram
+                </Link>
+              )}
+              {socials.youtube ? (
+                <a className="social-pill" href={socials.youtube} target="_blank" rel="noopener noreferrer">
+                  <YouTubeIcon /> YouTube
+                </a>
+              ) : (
+                <Link className="social-pill is-pending" to="/contact">
+                  <YouTubeIcon /> YouTube
+                </Link>
+              )}
+            </div>
           </div>
 
           <div>
-            <h4>Institution</h4>
+            <h4>Quick Links</h4>
             <ul className="footer-links">
-              <li><Link to="/about">About &amp; Charter</Link></li>
-              <li><Link to="/work">Clinical &amp; Rescue Work</Link></li>
-              <li><Link to="/sanctuary">Sanctuary &amp; Gaushala</Link></li>
-              <li><Link to="/stories">Archival Stories</Link></li>
-              <li><Link to="/volunteer">Volunteer Registry</Link></li>
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/stories">Animal Stories</Link></li>
+              <li><Link to="/gallery">Photo &amp; Video Gallery</Link></li>
+              <li><Link to="/volunteer">Volunteer With Us</Link></li>
+              <li><Link to="/contact">Contact Us</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4>Correspondence &amp; Aid</h4>
+            <h4>Activities</h4>
             <ul className="footer-links">
-              <li><Link to="/donate">Donate &amp; Meal Sponsorship</Link></li>
-              <li><Link to="/report">Report an Animal in Need</Link></li>
-              <li><Link to="/contact">Contact &amp; CSR Enquiries</Link></li>
-              <li style={{ marginTop: '8px' }}>Email: {email}</li>
-              <li>Telephone / WhatsApp: {phone}</li>
+              <li><Link to="/activities">Our Activities</Link></li>
+              <li><Link to="/animal-rescue">Animal Rescue</Link></li>
+              <li><Link to="/feeding-drives">Feeding Drives</Link></li>
+              <li><Link to="/sanctuary">Sanctuary &amp; Adoption</Link></li>
+              <li><Link to="/report">Report an Animal</Link></li>
+              <li><Link to="/donate" style={{ color: 'var(--accent)', fontWeight: 600 }}>Donate &amp; Support</Link></li>
             </ul>
+          </div>
+
+          <div>
+            <h4>Contact Details</h4>
+            <ul className="footer-links" style={{ fontSize: '0.9rem' }}>
+              <li><strong style={{ color: 'var(--on-dark)' }}>Phone / WhatsApp:</strong> {phone}</li>
+              <li><strong style={{ color: 'var(--on-dark)' }}>Email:</strong> {email}</li>
+              <li><strong style={{ color: 'var(--on-dark)' }}>Location:</strong> {address}</li>
+            </ul>
+            <div style={{ marginTop: '18px' }}>
+              <Link className="btn btn-accent btn-sm" to="/donate">
+                Support Our Mission
+              </Link>
+            </div>
           </div>
         </div>
 

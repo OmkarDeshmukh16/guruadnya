@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { api } from '../api/client.js';
+import { SeoHead } from '../components/SeoHead.jsx';
 import { PageBanner, SectionHeader } from '../components/SectionHeader.jsx';
 import { ArchivalPlate } from '../components/ArchivalPlate.jsx';
 import { MealSponsorshipGrid } from '../components/MealSponsorshipGrid.jsx';
@@ -41,10 +42,15 @@ export function SanctuaryPage() {
 
   return (
     <div>
+      <SeoHead
+        title="Sanctuary & Adoption"
+        description="Lifelong sanctuary refuge for elderly, blind, and special-needs animals, plus responsible adoption enquiries at Guru Aadnya Charitable Trust."
+      />
       <PageBanner
         eyebrow="Permanent Care & Adoption"
         title="Sanctuary &amp; Shelter"
         lead="A quiet, lifelong refuge for elderly, blind, paralysed, and convalescing residents."
+        bgImage={CURATED_PHOTOS.sanctuaryMain.src}
       />
 
       <section className="band">
@@ -98,7 +104,7 @@ export function SanctuaryPage() {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band" id="adoption">
         <div className="wrap">
           <SectionHeader
             eyebrow="Rehoming Registry"
@@ -108,25 +114,27 @@ export function SanctuaryPage() {
 
           <div className="form-panel">
             <form className="heritage-form" onSubmit={handleSubmit}>
-              <div className="field">
-                <label htmlFor="ado-name">Full Name</label>
-                <input
-                  id="ado-name"
-                  type="text"
-                  required
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="ado-phone">Telephone Number</label>
-                <input
-                  id="ado-phone"
-                  type="tel"
-                  required
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                />
+              <div className="form-row-2">
+                <div className="field">
+                  <label htmlFor="ado-name">Full Name</label>
+                  <input
+                    id="ado-name"
+                    type="text"
+                    required
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="ado-phone">Telephone Number</label>
+                  <input
+                    id="ado-phone"
+                    type="tel"
+                    required
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  />
+                </div>
               </div>
               <div className="field">
                 <label htmlFor="ado-home">Type of Residence</label>

@@ -1,42 +1,72 @@
-import React, { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTrust } from '../context/TrustContext.jsx';
 import { CrestMark } from './CrestMark.jsx';
+import { ChevronDownIcon } from './Icons.jsx';
 
-const NAV_ITEMS = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/work', label: 'Our Work' },
-  { to: '/sanctuary', label: 'Sanctuary' },
-  { to: '/stories', label: 'Stories' },
-  { to: '/volunteer', label: 'Volunteer' },
-  { to: '/report', label: 'Report' },
-  { to: '/contact', label: 'Contact' },
+const ACTIVITY_LINKS = [
+  { to: '/activities', label: 'Our Activities' },
+  { to: '/animal-rescue', label: 'Animal Rescue' },
+  { to: '/feeding-drives', label: 'Feeding Drives' },
+  { to: '/sanctuary', label: 'Sanctuary & Adoption' },
 ];
 
 export function Header() {
   const { trust } = useTrust();
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  const isActivitiesActive = ['/activities', '/work', '/animal-rescue', '/feeding-drives', '/sanctuary'].some(
+    (p) => location.pathname === p
+  );
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setDropdownOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       <div className="utility-bar">
         <div className="wrap">
-          <span>
+          <span className="utility-bar-left">
+            <span className="utility-dot" aria-hidden="true" />
             Guru Aadnya Charitable Trust · Mother Institution of DOG&apos;G &amp; HumBha
           </span>
           <span>
-            Emergency Animal Aid:{' '}
-            <Link to="/report">Submit Urgent Rescue Dispatch</Link>
+            Injured Animal?{' '}
+            <Link to="/report">Report a Rescue</Link>
             {trust?.contact?.phone ? ` · ${trust.contact.phone}` : ''}
           </span>
         </div>
       </div>
 
-      <header className="site-header">
+      <header className={`site-header ${scrolled ? 'scrolled' : ''}`}>
         <div className="wrap">
           <Link className="brand-lockup" to="/" onClick={() => setMenuOpen(false)}>
-            <CrestMark size={42} tone="dark" />
+            <CrestMark size={44} tone="dark" />
             <div className="brand-text">
               <span className="brand-title">Guru Aadnya</span>
               <span className="brand-sub">Charitable Trust</span>
@@ -48,9 +78,14 @@ export function Header() {
             className="nav-toggle"
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? 'Close' : 'Menu'}
+            <span className="hamburger-lines" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
           </button>
 
           <nav
@@ -58,22 +93,41 @@ export function Header() {
             className={`primary-nav ${menuOpen ? 'open' : ''}`}
             aria-label="Primary Navigation"
           >
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                onClick={() => setMenuOpen(false)}
+            <NavLink to="/" end>
+              Home
+            </NavLink>
+            <NavLink to="/about">About Us</NavLink>
+
+            <div className={`nav-dropdown ${dropdownOpen ? 'open' : ''}`}>
+              <button
+                type="button"
+                className="nav-dropdown-trigger"
+                aria-expanded={dropdownOpen}
+                style={
+                  isActivitiesActive
+                    ? { color: 'var(--forest)', fontWeight: 600, background: 'var(--sage)' }
+                    : undefined
+                }
+                onClick={() => setDropdownOpen((prev) => !prev)}
               >
-                {item.label}
-              </NavLink>
-            ))}
-            <NavLink
-              to="/donate"
-              className="nav-donate"
-              onClick={() => setMenuOpen(false)}
-            >
-              Donate
+                <span>Activities</span>
+                <ChevronDownIcon size={14} />
+              </button>
+              <div className="nav-dropdown-menu" role="menu">
+                {ACTIVITY_LINKS.map((item) => (
+                  <NavLink key={item.to} to={item.to} role="menuitem">
+                    {item.label}
+                  </NavLink>
+                ))}
+              </div>
+            </div>
+
+            <NavLink to="/stories">Stories</NavLink>
+            <NavLink to="/gallery">Gallery</NavLink>
+            <NavLink to="/volunteer">Volunteer</NavLink>
+            <NavLink to="/contact">Contact</NavLink>
+            <NavLink to="/donate" className="nav-donate">
+              Donate Now
             </NavLink>
           </nav>
         </div>

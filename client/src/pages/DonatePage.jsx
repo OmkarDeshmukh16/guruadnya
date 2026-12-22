@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { useTrust } from '../context/TrustContext.jsx';
+import { SeoHead } from '../components/SeoHead.jsx';
 import { PageBanner, SectionHeader } from '../components/SectionHeader.jsx';
 import { ArchivalPlate } from '../components/ArchivalPlate.jsx';
 import { FormResult } from '../components/FormResult.jsx';
+import { CURATED_PHOTOS } from '../data/mediaAssets.js';
 
 const IN_KIND_ITEMS = [
   {
@@ -74,10 +76,15 @@ export function DonatePage() {
 
   return (
     <div>
+      <SeoHead
+        title="Donate & Support"
+        description="Support Guru Aadnya Charitable Trust with transparent monetary contributions, meal sponsorship, in-kind supplies, or CSR partnerships."
+      />
       <PageBanner
-        eyebrow="Patronage & Endowment"
-        title="Support Guru Aadnya Charitable Trust"
+        eyebrow="Your Kindness Can Save a Life"
+        title="Donate to Guru Aadnya"
         lead="Every contribution directly sustains surgical care, daily nourishment, medicines, and the upkeep of the sanctuary."
+        bgImage={CURATED_PHOTOS.feedingDrives.src}
       />
 
       <section className="band">
@@ -85,7 +92,7 @@ export function DonatePage() {
           <SectionHeader
             eyebrow="Direct Remittance"
             title="Monetary Contributions"
-            lead="Official banking particulars for NEFT, RTGS, IMPS, and UPI transfers."
+            lead="Official banking particulars for NEFT, RTGS, IMPS, and UPI transfers. Only administrator-confirmed particulars are published."
           />
 
           <div className="grid-3">
@@ -167,55 +174,59 @@ export function DonatePage() {
 
           <div className="form-panel">
             <form className="heritage-form" onSubmit={handlePledgeSubmit}>
-              <div className="field">
-                <label htmlFor="don-name">Donor / Organisation Name</label>
-                <input
-                  id="don-name"
-                  type="text"
-                  required
-                  value={pledge.donorName}
-                  onChange={(e) => setPledge({ ...pledge, donorName: e.target.value })}
-                />
+              <div className="form-row-2">
+                <div className="field">
+                  <label htmlFor="don-name">Donor / Organisation Name</label>
+                  <input
+                    id="don-name"
+                    type="text"
+                    required
+                    value={pledge.donorName}
+                    onChange={(e) => setPledge({ ...pledge, donorName: e.target.value })}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="don-contact">Telephone or Email</label>
+                  <input
+                    id="don-contact"
+                    type="text"
+                    required
+                    value={pledge.contact}
+                    onChange={(e) => setPledge({ ...pledge, contact: e.target.value })}
+                  />
+                </div>
               </div>
-              <div className="field">
-                <label htmlFor="don-contact">Telephone or Email</label>
-                <input
-                  id="don-contact"
-                  type="text"
-                  required
-                  value={pledge.contact}
-                  onChange={(e) => setPledge({ ...pledge, contact: e.target.value })}
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="don-tier">Purpose / Designation</label>
-                <select
-                  id="don-tier"
-                  value={pledge.tier}
-                  onChange={(e) => setPledge({ ...pledge, tier: e.target.value })}
-                >
-                  <option value="General Medical & Shelter Fund">
-                    General Medical &amp; Shelter Fund
-                  </option>
-                  <option value="Sponsor One Dog or Cat (One Day)">
-                    Sponsor One Dog or Cat (One Day)
-                  </option>
-                  <option value="Sponsor One Cow (One Day)">Sponsor One Cow (One Day)</option>
-                  <option value="Sponsor Whole Shelter (One Day)">
-                    Sponsor Whole Shelter (One Day)
-                  </option>
-                  <option value="CSR / Institutional Grant">CSR / Institutional Grant</option>
-                </select>
-              </div>
-              <div className="field">
-                <label htmlFor="don-amount">Amount (INR ₹)</label>
-                <input
-                  id="don-amount"
-                  type="text"
-                  placeholder="Optional"
-                  value={pledge.amount}
-                  onChange={(e) => setPledge({ ...pledge, amount: e.target.value })}
-                />
+              <div className="form-row-2">
+                <div className="field">
+                  <label htmlFor="don-tier">Purpose / Designation</label>
+                  <select
+                    id="don-tier"
+                    value={pledge.tier}
+                    onChange={(e) => setPledge({ ...pledge, tier: e.target.value })}
+                  >
+                    <option value="General Medical & Shelter Fund">
+                      General Medical &amp; Shelter Fund
+                    </option>
+                    <option value="Sponsor One Dog or Cat (One Day)">
+                      Sponsor One Dog or Cat (One Day)
+                    </option>
+                    <option value="Sponsor One Cow (One Day)">Sponsor One Cow (One Day)</option>
+                    <option value="Sponsor Whole Shelter (One Day)">
+                      Sponsor Whole Shelter (One Day)
+                    </option>
+                    <option value="CSR / Institutional Grant">CSR / Institutional Grant</option>
+                  </select>
+                </div>
+                <div className="field">
+                  <label htmlFor="don-amount">Amount (INR ₹)</label>
+                  <input
+                    id="don-amount"
+                    type="text"
+                    placeholder="Optional"
+                    value={pledge.amount}
+                    onChange={(e) => setPledge({ ...pledge, amount: e.target.value })}
+                  />
+                </div>
               </div>
               <div className="field">
                 <label htmlFor="don-ref">UTR / Transaction Reference or Dedication</label>
@@ -227,7 +238,7 @@ export function DonatePage() {
                 />
               </div>
               <div>
-                <button className="btn" type="submit" disabled={submitting}>
+                <button className="btn btn-accent" type="submit" disabled={submitting}>
                   {submitting ? 'Recording Entry…' : 'Record Contribution Notice'}
                 </button>
               </div>
@@ -237,7 +248,7 @@ export function DonatePage() {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band" id="in-kind">
         <div className="wrap">
           <SectionHeader eyebrow="Material Supplies" title="Donate in Kind" />
           <div className="grid-4" style={{ marginBottom: '20px' }}>

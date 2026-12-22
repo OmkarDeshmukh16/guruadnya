@@ -1,125 +1,160 @@
 import React, { useState } from 'react';
-import { api } from '../api/client.js';
+import { Link } from 'react-router-dom';
 import { useTrust } from '../context/TrustContext.jsx';
+import { SeoHead } from '../components/SeoHead.jsx';
 import { PageBanner, SectionHeader } from '../components/SectionHeader.jsx';
-import { FormResult } from '../components/FormResult.jsx';
+import { ContactForm, RescueReportForm, VolunteerForm } from '../components/Forms.jsx';
+import {
+  InstagramIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+  WhatsAppIcon,
+  YouTubeIcon,
+} from '../components/Icons.jsx';
+import { CURATED_PHOTOS } from '../data/mediaAssets.js';
 
 export function ContactPage() {
   const { trust } = useTrust();
-  const [form, setForm] = useState({
-    name: '',
-    contact: '',
-    message: '',
-  });
-  const [submitting, setSubmitting] = useState(false);
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState('');
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setSubmitting(true);
-    setError('');
-    try {
-      const res = await api.submitContact(form);
-      const summary = [
-        'FORMAL ENQUIRY — GURU AADNYA CHARITABLE TRUST',
-        `From: ${form.name}`,
-        `Contact: ${form.contact}`,
-        `Message: ${form.message}`,
-      ].join('\n');
-      setResult({ id: res.data?._id, summary });
-      setForm({ name: '', contact: '', message: '' });
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSubmitting(false);
-    }
-  }
+  const [tab, setTab] = useState('enquiry');
+  const contact = trust?.contact || {};
+  const socials = trust?.socials || {};
+  const waHref = contact.whatsapp
+    ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
+        'Hello Guru Aadnya Charitable Trust, I would like to get in touch.'
+      )}`
+    : null;
 
   return (
     <div>
+      <SeoHead
+        title="Contact Us"
+        description="Contact Guru Aadnya Charitable Trust for rescue reports, volunteering, CSR partnerships, shelter visits, and general enquiries."
+      />
       <PageBanner
         eyebrow="Trust Office"
         title="Contact &amp; Correspondence"
-        lead="For CSR partnerships, shelter visits, press enquiries, and general correspondence."
+        lead="For CSR partnerships, shelter visits, volunteer enquiries, animal rescue alerts, and general correspondence."
+        bgImage={CURATED_PHOTOS.heroFeature.src}
       />
 
       <section className="band">
         <div className="wrap">
           <SectionHeader eyebrow="Particulars" title="Office &amp; Sanctuary Coordinates" />
-          <div className="card" style={{ maxWidth: '640px' }}>
-            <dl className="ledger-dl">
-              <div className="ledger-dl-row">
-                <dt>Sanctuary Address</dt>
-                <dd>{trust?.contact?.address || 'Address pending publication'}</dd>
-              </div>
-              <div className="ledger-dl-row">
-                <dt>Telephone / WhatsApp</dt>
-                <dd>{trust?.contact?.phone || 'Number pending publication'}</dd>
-              </div>
-              <div className="ledger-dl-row">
-                <dt>Electronic Mail</dt>
-                <dd>{trust?.contact?.email || 'Email pending publication'}</dd>
-              </div>
-              <div className="ledger-dl-row" style={{ borderBottom: 'none', paddingBottom: 0 }}>
-                <dt>Location Map</dt>
-                <dd>
-                  {trust?.contact?.mapUrl ? (
-                    <a href={trust.contact.mapUrl} target="_blank" rel="noopener noreferrer">
-                      Open Location Map
-                    </a>
-                  ) : (
-                    'Map link pending publication'
-                  )}
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
+          <div className="contact-grid">
+            <aside className="contact-info-card">
+              <span className="eyebrow eyebrow-light">Direct Details</span>
+              <h3>Guru Aadnya Charitable Trust</h3>
+              <p className="muted" style={{ fontSize: '0.92rem' }}>
+                Contact details, map location, and social handles are administrator-configured.
+              </p>
 
-      <section className="band band-alt">
-        <div className="wrap">
-          <SectionHeader eyebrow="Write to Us" title="Send an Enquiry" />
-          <div className="form-panel">
-            <form className="heritage-form" onSubmit={handleSubmit}>
-              <div className="field">
-                <label htmlFor="con-name">Your Name</label>
-                <input
-                  id="con-name"
-                  type="text"
-                  required
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                />
+              <ul className="contact-detail-list">
+                <li>
+                  <span className="contact-icon-badge"><MapPinIcon /></span>
+                  <div>
+                    <span className="contact-detail-label">Sanctuary Address</span>
+                    <span className="contact-detail-value">
+                      {contact.address || 'Address pending publication'}
+                    </span>
+                  </div>
+                </li>
+                <li>
+                  <span className="contact-icon-badge"><PhoneIcon /></span>
+                  <div>
+                    <span className="contact-detail-label">Telephone / WhatsApp</span>
+                    <span className="contact-detail-value">
+                      {contact.phone || 'Number pending publication'}
+                    </span>
+                  </div>
+                </li>
+                <li>
+                  <span className="contact-icon-badge"><MailIcon /></span>
+                  <div>
+                    <span className="contact-detail-label">Electronic Mail</span>
+                    <span className="contact-detail-value">
+                      {contact.email ? (
+                        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                      ) : (
+                        'Email pending publication'
+                      )}
+                    </span>
+                  </div>
+                </li>
+              </ul>
+
+              <div className="btn-row" style={{ marginBottom: '12px' }}>
+                {waHref ? (
+                  <a className="btn btn-whatsapp btn-sm" href={waHref} target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon /> WhatsApp Chat
+                  </a>
+                ) : (
+                  <Link className="btn btn-accent btn-sm" to="/report">
+                    Rescue Dispatch Form
+                  </Link>
+                )}
+                {contact.mapUrl ? (
+                  <a className="btn btn-light-outline btn-sm" href={contact.mapUrl} target="_blank" rel="noopener noreferrer">
+                    Google Maps
+                  </a>
+                ) : (
+                  <span className="social-pill is-pending">Map link pending</span>
+                )}
               </div>
-              <div className="field">
-                <label htmlFor="con-contact">Telephone or Email</label>
-                <input
-                  id="con-contact"
-                  type="text"
-                  required
-                  value={form.contact}
-                  onChange={(e) => setForm({ ...form, contact: e.target.value })}
-                />
+
+              <div className="social-row">
+                {socials.instagram ? (
+                  <a className="social-pill" href={socials.instagram} target="_blank" rel="noopener noreferrer">
+                    <InstagramIcon /> Instagram
+                  </a>
+                ) : (
+                  <span className="social-pill is-pending"><InstagramIcon /> Instagram pending</span>
+                )}
+                {socials.youtube ? (
+                  <a className="social-pill" href={socials.youtube} target="_blank" rel="noopener noreferrer">
+                    <YouTubeIcon /> YouTube
+                  </a>
+                ) : (
+                  <span className="social-pill is-pending"><YouTubeIcon /> YouTube pending</span>
+                )}
               </div>
-              <div className="field">
-                <label htmlFor="con-msg">Message</label>
-                <textarea
-                  id="con-msg"
-                  rows={4}
-                  required
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                />
-              </div>
-              <div>
-                <button className="btn" type="submit" disabled={submitting}>
-                  {submitting ? 'Sending Enquiry…' : 'Send Correspondence'}
+            </aside>
+
+            <div>
+              <div className="filter-tabs" role="tablist" aria-label="Select enquiry type">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === 'enquiry'}
+                  className={`filter-tab ${tab === 'enquiry' ? 'active' : ''}`}
+                  onClick={() => setTab('enquiry')}
+                >
+                  General / CSR Enquiry
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === 'volunteer'}
+                  className={`filter-tab ${tab === 'volunteer' ? 'active' : ''}`}
+                  onClick={() => setTab('volunteer')}
+                >
+                  Volunteer Enquiry
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === 'report'}
+                  className={`filter-tab ${tab === 'report' ? 'active' : ''}`}
+                  onClick={() => setTab('report')}
+                >
+                  Report Injured Animal
                 </button>
               </div>
-            </form>
-            <FormResult result={result} error={error} />
+
+              {tab === 'enquiry' && <ContactForm idPrefix="contact-page-con" />}
+              {tab === 'volunteer' && <VolunteerForm idPrefix="contact-page-vol" />}
+              {tab === 'report' && <RescueReportForm idPrefix="contact-page-rep" />}
+            </div>
           </div>
         </div>
       </section>

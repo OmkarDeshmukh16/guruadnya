@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
+import { SeoHead } from '../components/SeoHead.jsx';
 import { PageBanner, SectionHeader } from '../components/SectionHeader.jsx';
-import { ArchivalPlate } from '../components/ArchivalPlate.jsx';
 import { MediaLightbox, VideoPlate } from '../components/MediaViewer.jsx';
-import { FIELD_GALLERY, FIELD_VIDEOS, STORY_PHOTOS } from '../data/mediaAssets.js';
+import { CURATED_PHOTOS, FIELD_GALLERY, FIELD_VIDEOS, STORY_PHOTOS } from '../data/mediaAssets.js';
 
 const CATEGORIES = ['All', 'Rescue & Trauma', 'Dermatology Ward', 'Adoption & Sanctuary'];
 
@@ -34,10 +35,15 @@ export function StoriesPage() {
 
   return (
     <div>
+      <SeoHead
+        title="Animal Rescue Stories"
+        description="Read real rescue, treatment, recovery, and sanctuary placement stories from Guru Aadnya Charitable Trust."
+      />
       <PageBanner
-        eyebrow="Case Records & Visual Archive"
-        title="Success Stories &amp; Field Archive"
+        eyebrow="Every Rescue Has a Story"
+        title="Animal Stories &amp; Field Archive"
         lead="Behind every recorded statistic is an individual animal granted recovery, dignity, and a second chance."
+        bgImage={CURATED_PHOTOS.traumaWard.src}
       />
 
       <section className="band">
@@ -61,25 +67,40 @@ export function StoriesPage() {
 
           {loading ? (
             <p className="muted">Loading archival records…</p>
+          ) : stories.length === 0 ? (
+            <div className="testimonial-notice">
+              <h3>No stories loaded for this view</h3>
+              <p className="muted" style={{ marginBottom: 0 }}>
+                Ensure the API server is running to load verified case records.
+              </p>
+            </div>
           ) : (
             <div className="grid-3">
               {stories.map((story) => (
-                <article className="card card-accent-top" key={story.slug}>
-                  <ArchivalPlate
-                    src={STORY_PHOTOS[story.slug]}
-                    plate={story.plateNumber}
-                    caption={story.category}
-                  />
-                  <div className="story-meta">
-                    <span className="eyebrow" style={{ marginBottom: 0 }}>
-                      {story.category}
-                    </span>
-                    <span className="badge-outcome">{story.outcome}</span>
+                <article className="card activity-card card-accent-top" key={story.slug}>
+                  <div className="activity-card-media">
+                    <img
+                      src={STORY_PHOTOS[story.slug] || CURATED_PHOTOS.traumaWard.src}
+                      alt={story.title}
+                      loading="lazy"
+                    />
+                    <span className="activity-tag">{story.plateNumber}</span>
                   </div>
-                  <h3>{story.title}</h3>
-                  <p className="muted" style={{ marginBottom: 0 }}>
-                    {story.summary}
-                  </p>
+                  <div className="activity-card-body">
+                    <div className="story-meta">
+                      <span className="eyebrow no-line" style={{ marginBottom: 0 }}>
+                        {story.category}
+                      </span>
+                      <span className="badge-outcome">{story.outcome}</span>
+                    </div>
+                    <h3>{story.title}</h3>
+                    <p className="muted">{story.summary}</p>
+                    <div className="card-footer-link">
+                      <Link className="btn btn-sm" to="/donate">
+                        Support This Care
+                      </Link>
+                    </div>
+                  </div>
                 </article>
               ))}
             </div>
@@ -94,15 +115,21 @@ export function StoriesPage() {
             title="Sanctuary &amp; Rescue Gallery"
             lead="Sixteen documented moments across street rescues, diagnostic clinics, recovery wards, and sanctuary rest. Click any plate to inspect."
           />
-          <div className="grid-4">
+          <div className="gallery-grid">
             {FIELD_GALLERY.map((plate, idx) => (
-              <ArchivalPlate
+              <button
                 key={plate.plate}
-                src={plate.src}
-                plate={plate.plate}
-                caption={plate.caption}
-                onOpen={() => setLightboxIndex(idx)}
-              />
+                type="button"
+                className="gallery-tile"
+                onClick={() => setLightboxIndex(idx)}
+                aria-label={`Inspect photo: ${plate.caption}`}
+              >
+                <img src={plate.src} alt={plate.caption} loading="lazy" decoding="async" />
+                <span className="gallery-tile-overlay">
+                  <span>{plate.plate}</span>
+                  <strong>{plate.caption}</strong>
+                </span>
+              </button>
             ))}
           </div>
         </div>

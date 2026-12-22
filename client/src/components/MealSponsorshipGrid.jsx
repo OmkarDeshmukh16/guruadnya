@@ -33,8 +33,8 @@ export function MealSponsorshipGrid() {
           <h3>{tier.title}</h3>
           <p className="tier-amount">₹ {tier.amount}</p>
           <p className="muted" style={{ flexGrow: 1 }}>{tier.description}</p>
-          <div style={{ marginTop: '14px' }}>
-            <Link className="btn" to="/donate">
+          <div className="card-footer-link">
+            <Link className="btn btn-sm" to="/donate">
               Sponsor Provision
             </Link>
           </div>

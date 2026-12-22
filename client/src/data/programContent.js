@@ -107,3 +107,55 @@ export const VALUES_CHARTER = [
     text: 'Every life carries equal claim to dignity. We extend identical care to a street dog, an abandoned companion, or a stranded cow.',
   },
 ];
+
+// Additive navigation mapping linking existing divisions to dedicated pages
+export const ACTIVITY_CARDS = [
+  {
+    tag: 'DIVISION I',
+    title: 'Animal Rescue',
+    image: CURATED_PHOTOS.rescueOps.src,
+    summary:
+      'Coordinated field dispatch responding to injured, ill, trapped, and distressed street animals.',
+    to: '/animal-rescue',
+  },
+  {
+    tag: 'DIVISION IV',
+    title: 'Feeding Drives',
+    image: CURATED_PHOTOS.feedingDrives.src,
+    summary:
+      'Scheduled daily nourishment rounds sustaining street-dwelling and recovering animals across neighbourhoods.',
+    to: '/feeding-drives',
+  },
+  {
+    tag: 'DIVISION II',
+    title: 'Medical Treatment',
+    image: CURATED_PHOTOS.surgeryCare.src,
+    summary:
+      'Veterinary surgery, wound management, deworming protocols, and structured post-operative convalescence.',
+    to: '/activities#treatment-units',
+  },
+  {
+    tag: 'DIVISION III',
+    title: 'Vaccination Awareness',
+    image: CURATED_PHOTOS.diagnosticsCare.src,
+    summary:
+      'Clinical diagnostics, X-ray screening, and preventive community drives against rabies, distemper, and parvovirus.',
+    to: '/activities#vaccination',
+  },
+  {
+    tag: 'DIVISION V',
+    title: 'Animal Adoption',
+    image: CURATED_PHOTOS.adoptionDrives.src,
+    summary:
+      'Thoroughly vetted placement matching recovered animals with prepared, compassionate households.',
+    to: '/sanctuary#adoption',
+  },
+  {
+    tag: 'DIVISION VI',
+    title: 'Community Awareness',
+    image: CURATED_PHOTOS.communityOutreach.src,
+    summary:
+      'School seminars, civic workshops, and neighbourhood stewardship led through HumBha.',
+    to: '/about#initiatives',
+  },
+];
