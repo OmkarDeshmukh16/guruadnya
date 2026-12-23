@@ -1,10 +1,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_STORIES, DEFAULT_TRUST_DATA } from './defaults.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const STORE_PATH = path.join(__dirname, 'dev-store.json');
+// Serverless filesystems (e.g. Vercel) are read-only outside os.tmpdir().
+const STORE_PATH = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'guru-aadnya-dev-store.json')
+  : path.join(__dirname, 'dev-store.json');
 
 const EMPTY_STORE = {
   trust: DEFAULT_TRUST_DATA,
@@ -16,18 +20,26 @@ const EMPTY_STORE = {
   donations: [],
 };
 
+let memoryStore = null;
+
 async function readStore() {
   try {
     const raw = await fs.readFile(STORE_PATH, 'utf8');
-    return { ...EMPTY_STORE, ...JSON.parse(raw) };
+    return { ...structuredClone(EMPTY_STORE), ...JSON.parse(raw) };
   } catch {
-    await writeStore(EMPTY_STORE);
-    return structuredClone(EMPTY_STORE);
+    const fallback = memoryStore ? structuredClone(memoryStore) : structuredClone(EMPTY_STORE);
+    await writeStore(fallback);
+    return fallback;
   }
 }
 
 async function writeStore(data) {
-  await fs.writeFile(STORE_PATH, JSON.stringify(data, null, 2), 'utf8');
+  memoryStore = structuredClone(data);
+  try {
+    await fs.writeFile(STORE_PATH, JSON.stringify(data, null, 2), 'utf8');
+  } catch {
+    // Keep serving from memory if the filesystem is not writable.
+  }
 }
 
 export async function getLocalTrust() {
